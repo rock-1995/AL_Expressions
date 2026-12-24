@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>AL_FluidDynamics</AssemblyName>
+    <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <NuGetAudit>false</NuGetAudit>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../src/Particles/ParticleFlow.cs;../src/Particles/FluidBridge.cs;../src/Particles/FaceLiquid.cs" />
+    <Compile Include="../src/Particles/FaceWalk.cs;../src/Particles/StrandPool.cs;../src/Particles/Rendering/BeadGeometry.cs" />
+    <Compile Include="../src/Water/TearBatch.cs;../src/Water/TearSurface.cs;../src/Tuning.cs" />
+  </ItemGroup>
+</Project>
