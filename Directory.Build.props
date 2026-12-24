@@ -1,0 +1,8 @@
+<Project>
+  <PropertyGroup>
+    <InteropDir Condition="'$(InteropDir)' == '' and Exists('$(GameRoot)\BepInEx\interop-AmanatsuLocation\interop\Assembly-CSharp.dll')">$(GameRoot)\BepInEx\interop-AmanatsuLocation\interop</InteropDir>
+    <InteropDir Condition="'$(InteropDir)' == ''">$(GameRoot)\BepInEx\interop</InteropDir>
+    <ActionCounterPath Condition="'$(ActionCounterPath)' == '' and Exists('$(GameRoot)\BepInEx\plugins\AL_ActionCounter\AL_ActionCounter.dll')">$(GameRoot)\BepInEx\plugins\AL_ActionCounter\AL_ActionCounter.dll</ActionCounterPath>
+    <ActionCounterPath Condition="'$(ActionCounterPath)' == ''">$(GameRoot)\BepInEx\plugins\AL_Expressions\AL_ActionCounter.dll</ActionCounterPath>
+  </PropertyGroup>
+</Project>
