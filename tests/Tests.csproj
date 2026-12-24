@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <DefineConstants Condition="'$(LegacyVisuals)' != ''">$(DefineConstants);LEGACY</DefineConstants>
+    <NuGetAudit>false</NuGetAudit>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(GameRoot)\BepInEx\core\BepInEx.Core.dll;$(GameRoot)\BepInEx\core\SemanticVersioning.dll"/>
+    <Reference Include="$(GameRoot)\BepInEx\core\Mono.Cecil.dll;$(GameRoot)\BepInEx\core\BepInEx.Unity.IL2CPP.dll;$(GameRoot)\BepInEx\core\BepInEx.Unity.Common.dll"/>
+    <Reference Include="AL_ActionCounter" HintPath="$(ActionCounterPath)" Aliases="counter" Private="true" />
+    <Compile Include="../src/Settings.cs;../src/Inputs.cs;../src/Tuning.cs;../src/Expression.cs;../src/Water/TearBatch.cs;../src/Water/TearStreams.cs" />
+    <Compile Include="../src/Particles/Saliva.cs" />
+    <Compile Include="../src/Visuals.cs;../src/Hub.cs;../src/FaceOwner.cs;../src/Water/Water.cs" Condition="'$(LegacyVisuals)' == ''" />
+    <Compile Include="$(LegacyVisuals)" Condition="'$(LegacyVisuals)' != ''" />
+  </ItemGroup>
+</Project>
