@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>0.1.0</Version>
+    <DebugType>none</DebugType>
+    <NuGetAudit>false</NuGetAudit>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(GameRoot)\BepInEx\core\BepInEx.Core.dll;$(GameRoot)\BepInEx\core\BepInEx.Unity.*.dll;$(GameRoot)\BepInEx\core\0Harmony.dll;$(GameRoot)\BepInEx\core\Il2CppInterop.*.dll;$(GameRoot)\BepInEx\core\MonoMod.RuntimeDetour.dll;$(InteropDir)\*.dll" Private="false" />
+    <EmbeddedResource Include="../src/Water/TearMix.bundle" LogicalName="AL_Expressions.TearMix.bundle" Condition="Exists('../src/Water/TearMix.bundle')" />
+    <Compile Include="../src/Water/*.cs;../src/Tuning.cs;../src/Particles/*.cs;../src/Particles/Rendering/*.cs;../src/Inputs.cs" />
+    <Compile Remove="geometry/**/*.cs" />
+  </ItemGroup>
+</Project>
+
