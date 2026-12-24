@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>0.1.12</Version>
+    <DebugType>none</DebugType>
+    <NuGetAudit>false</NuGetAudit>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(GameRoot)\BepInEx\core\BepInEx.Core.dll;$(GameRoot)\BepInEx\core\BepInEx.Unity.*.dll;$(GameRoot)\BepInEx\core\0Harmony.dll;$(GameRoot)\BepInEx\core\Il2CppInterop.*.dll;$(GameRoot)\BepInEx\core\MonoMod.RuntimeDetour.dll;$(InteropDir)\*.dll" Private="false" />
+    <EmbeddedResource Include="Water/TearMix.bundle" LogicalName="AL_Expressions.TearMix.bundle" />
+    <EmbeddedResource Include="Particles/Rendering/Beads.bundle" LogicalName="AL_Expressions.Beads.bundle" />
+    <Reference Include="AL_ActionCounter" HintPath="$(ActionCounterPath)" Private="false" />
+  </ItemGroup>
+</Project>
